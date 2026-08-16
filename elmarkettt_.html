@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>elmarkettt_ — Top Up Free Fire</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#111827;color:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:800}.logo span{color:#fbbf24}nav a{color:#fff;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{padding:65px 6%;background:linear-gradient(135deg,#111827,#26334d);color:white}
+.hero h1{font-size:42px;max-width:650px;margin-bottom:15px}.hero p{color:#dbe4f0;max-width:600px;line-height:1.6}
+.btn{display:inline-block;border:0;border-radius:10px;padding:13px 18px;background:#fbbf24;color:#111827;font-weight:700;cursor:pointer;text-decoration:none;margin-top:22px}
+.container{max-width:1100px;margin:auto;padding:45px 6%}.section-title{font-size:27px;margin-bottom:22px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.card{background:white;border:1px solid #e5e7eb;border-radius:14px;padding:20px;box-shadow:0 5px 18px #00000008}.card h3{margin-bottom:8px}.price{font-size:21px;font-weight:800;margin-top:10px}.buy{width:100%;margin-top:15px;padding:11px;border:0;border-radius:9px;background:#111827;color:white;cursor:pointer}
+.order{background:white;border-radius:16px;padding:25px;box-shadow:0 5px 18px #0000000a;margin-top:25px}
+label{display:block;font-weight:700;margin:13px 0 7px}input,select{width:100%;padding:12px;border:1px solid #d5dae3;border-radius:9px;font-size:15px}
+.notice{padding:12px;border-radius:9px;background:#fff7d6;margin-top:15px;font-size:13px;line-height:1.5}
+footer{background:#111827;color:#cbd5e1;padding:30px 6%;text-align:center;margin-top:30px;font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:20px;z-index:10}.modal-box{background:white;padding:25px;border-radius:16px;max-width:430px;width:100%}.close{float:right;border:0;background:none;font-size:22px;cursor:pointer}
+.success{background:#ecfdf5;border:1px solid #a7f3d0;padding:15px;border-radius:10px;margin-top:15px;line-height:1.6}
+@media(max-width:650px){.hero h1{font-size:32px}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">elmarkettt_</div>
+  <nav><a href="#produk">Produk</a><a href="#cara">Cara Order</a><a href="#cek">Cek Pesanan</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Top Up Free Fire Cepat & Praktis</h1>
+  <p>Top up Diamond Free Fire melalui elmarkettt_. Pilih nominal, masukkan UID dengan benar, lalu lanjutkan pembayaran.</p>
+  <a class="btn" href="#produk">Top Up Sekarang</a>
+</section>
+
+<section class="container" id="produk">
+  <h2 class="section-title">Pilih Diamond</h2>
+  <div class="products" id="products"></div>
+</section>
+
+<section class="container" id="cara">
+  <h2 class="section-title">Cara Order</h2>
+  <div class="products">
+    <div class="card"><h3>1. Pilih Produk</h3><p>Pilih jumlah Diamond yang ingin dibeli.</p></div>
+    <div class="card"><h3>2. Masukkan UID</h3><p>Isi UID Free Fire dan nickname sebagai pengecekan.</p></div>
+    <div class="card"><h3>3. Bayar</h3><p>Pilih metode pembayaran dan selesaikan pembayaran.</p></div>
+    <div class="card"><h3>4. Diproses</h3><p>Pesanan diproses setelah pembayaran terkonfirmasi.</p></div>
+  </div>
+</section>
+
+<section class="container" id="cek">
+  <h2 class="section-title">Cek Pesanan</h2>
+  <div class="order">
+    <label for="checkId">Nomor Pesanan</label>
+    <input id="checkId" placeholder="Contoh: ELM-123456">
+    <button class="btn" onclick="checkOrder()">Cek Status</button>
+    <div id="checkResult"></div>
+  </div>
+</section>
+
+<footer>
+  <b>elmarkettt_</b><br><br>
+  Top up digital • Website prototype<br>
+  <small>Versi demo: pembayaran dan supplier/API belum terhubung.</small>
+</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <h2>Checkout</h2>
+  <form id="orderForm">
+    <label>Produk</label><input id="productName" readonly>
+    <label>UID Free Fire *</label><input id="uid" required placeholder="Masukkan UID">
+    <label>Nickname</label><input id="nickname" placeholder="Opsional">
+    <label>Metode Pembayaran *</label>
+    <select id="payment" required>
+      <option value="">Pilih pembayaran</option>
+      <option>QRIS</option><option>DANA</option><option>GoPay</option><option>OVO</option><option>Transfer Bank</option>
+    </select>
+    <div class="notice">Pastikan UID benar. Versi demo ini belum memproses pembayaran sungguhan.</div>
+    <button class="btn" style="width:100%" type="submit">Buat Pesanan</button>
+  </form>
+  <div id="success"></div>
+ </div>
+</div>
+
+<script>
+const products=[
+ {name:"70 Diamond",price:11000},
+ {name:"140 Diamond",price:21000},
+ {name:"355 Diamond",price:51000},
+ {name:"720 Diamond",price:99000},
+ {name:"1.450 Diamond",price:194000},
+ {name:"2.180 Diamond",price:289000}
+];
+let selected=null;
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+document.getElementById('products').innerHTML=products.map((p,i)=>`
+<div class="card"><h3>${p.name}</h3><p>Free Fire</p><div class="price">${rupiah(p.price)}</div>
+<button class="buy" onclick="openCheckout(${i})">Beli Sekarang</button></div>`).join('');
+
+function openCheckout(i){
+ selected=products[i];
+ document.getElementById('productName').value=selected.name+" — "+rupiah(selected.price);
+ document.getElementById('success').innerHTML='';
+ document.getElementById('orderForm').style.display='block';
+ document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none'}
+document.getElementById('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const id='ELM-'+Math.floor(100000+Math.random()*900000);
+ const order={id,product:selected.name,price:selected.price,uid:document.getElementById('uid').value,nickname:document.getElementById('nickname').value,payment:document.getElementById('payment').value,status:'Menunggu Pembayaran'};
+ localStorage.setItem(id,JSON.stringify(order));
+ document.getElementById('orderForm').style.display='none';
+ document.getElementById('success').innerHTML=`<b>Pesanan berhasil dibuat!</b><br>Nomor pesanan: <b>${id}</b><br>Status: <b>Menunggu Pembayaran</b><br><br>Simpan nomor pesanan ini untuk pengecekan.`;
+});
+function checkOrder(){
+ const id=document.getElementById('checkId').value.trim();
+ const result=document.getElementById('checkResult');
+ const order=localStorage.getItem(id);
+ if(!order){result.innerHTML='<div class="notice">Pesanan tidak ditemukan di demo ini.</div>';return}
+ const o=JSON.parse(order);
+ result.innerHTML=`<div class="success"><b>${o.id}</b><br>${o.product}<br>UID: ${o.uid}<br>Pembayaran: ${o.payment}<br>Status: <b>${o.status}</b></div>`;
+}
+</script>
+</body>
+</html>
